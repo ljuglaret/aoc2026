@@ -12,21 +12,26 @@ partie1 <- readLines("j6/texte_enonce1.txt")
 # [1] 6 8
 
 calcul_p1 <- function(programme) {
-  sommet = 0 
+  
   arretes<-strsplit(programme,"[-,]") |> 
     lapply(\(x) Map(c, as.integer(x[1]), as.integer(x[-1]))) |> 
     unlist(recursive = FALSE)
   degres <- arretes |> unlist() |> table()
   
   #tant que le nombre de sommets de degré 4 est supérieur à 1 : 
-    # supprimer les arretes dont le degré est 2 ou 3
-    # recalculer les nouveaux degrés
-  # retourner l'identifiant de l'unique sommet de degré 4
+   
   while(length (degres[degres ==4 ])  > 1) {
+    
+    # supprimer les arretes dont le degré est 2 ou 3
     contour_exterieur <- names(degres[degres %in% c(2,3)]) 
     arretes <- Filter(\(x) !any(x %in% contour_exterieur),arretes)
+    
+    # recalculer les nouveaux degrés
+    # représentation choisie : tableau de correspondance sommet -> degré
+    # donc names(degrets) désigne les sommets
     degres <- arretes |> unlist() |> table()
   }
+  # retourner l'unique sommet de degré 4
   
   sommet <- names(degres[degres == 4])
  
