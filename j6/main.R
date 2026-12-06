@@ -26,7 +26,7 @@ calcul_p1 <- function(programme) {
     
     # supprimer les arretes dont le degré est 2 ou 3
     contour_exterieur <- names(degres[degres %in% c(2,3)]) 
-    arretes <- Filter(\(x) !any(x %in% contour_exterieur),arretes)
+    arretes <- Filter(\(arrete) !any(arrete %in% contour_exterieur),arretes)
     
     # recalculer les nouveaux degrés
     degres <- arretes |> unlist() |> table()
