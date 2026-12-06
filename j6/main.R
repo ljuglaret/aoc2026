@@ -16,6 +16,8 @@ calcul_p1 <- function(programme) {
   arretes<-strsplit(programme,"[-,]") |> 
     lapply(\(x) Map(c, as.integer(x[1]), as.integer(x[-1]))) |> 
     unlist(recursive = FALSE)
+  
+  # représentation choisie pour degres: tableau de correspondance sommet -> degré
   degres <- arretes |> unlist() |> table()
   
   #tant que le nombre de sommets de degré 4 est supérieur à 1 : 
@@ -27,8 +29,6 @@ calcul_p1 <- function(programme) {
     arretes <- Filter(\(x) !any(x %in% contour_exterieur),arretes)
     
     # recalculer les nouveaux degrés
-    # représentation choisie : tableau de correspondance sommet -> degré
-    # donc names(degrets) désigne les sommets
     degres <- arretes |> unlist() |> table()
   }
   # retourner l'unique sommet de degré 4
