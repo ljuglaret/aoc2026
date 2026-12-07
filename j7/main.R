@@ -296,14 +296,14 @@ construire_matrice <- function(equations) {
   
   for (i in 1:nrow(equations)) {
     
-    A[i, equations$nom1[i]] <- A[i, equations$nom1[i]] + equations$coeff1[i]
+    A[i, equations$nom1[i]] <-  equations$coeff1[i]
     
     if (equations$nom2[i] != "") {
-      A[i, equations$nom2[i]] <- A[i, equations$nom2[i]] + equations$coeff2[i]
+      A[i, equations$nom2[i]] <- equations$coeff2[i]
     }
     
     if (equations$nom3[i] != "") {
-      A[i, equations$nom3[i]] <- A[i, equations$nom3[i]] + equations$coeff3[i]
+      A[i, equations$nom3[i]] <- equations$coeff3[i]
     }
   }
   
